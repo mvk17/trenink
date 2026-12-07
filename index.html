@@ -176,7 +176,7 @@ details[open] summary::before{content:"▾ ";}
   </section>
 
   <section class="card mini">
-    <div class="eyebrow">Mini úkol navíc</div>
+    <div class="eyebrow">Mini úkol navíc · nepovinný</div>
     <h2 id="mTitle">—</h2>
     <div class="why" id="mWhy"></div>
     <div id="mBody"></div>
@@ -378,11 +378,12 @@ const dayPlan = d => isRest(d) ? REST : plan(d.getDay(), weekNo(d));
 
 function miniDone(d){ const m=mini(d.getDay(),weekNo(d)), s=get(d);
   return m.type==="count" ? (s.miniCount||0) >= m.target : !!s.mini; }
+// den je splněný hlavním tréninkem (nebo volnem); mini úkol je nepovinný bonus
 function dayState(d){
   const s=get(d);
-  if(d<START){ const a=!!s.main, b=!!s.mini||(s.miniCount||0)>0; return a&&b?"full":(a||b?"half":"none"); }
-  const a=!!s.main||isRest(d), b=miniDone(d);
-  return a&&b ? "full" : (a||b ? "half" : "none");
+  if(!!s.main || (d>=START && isRest(d))) return "full";
+  const mini = d<START ? (!!s.mini||(s.miniCount||0)>0) : miniDone(d);
+  return mini ? "half" : "none";
 }
 function streak(){
   let d=today(), n=0;
