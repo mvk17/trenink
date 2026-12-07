@@ -195,16 +195,14 @@ details[open] summary::before{content:"▾ ";}
         <tr><td>Rovinky 20 s · svižně, uvolněně</td><td>—</td></tr>
         <tr><td>Jarní cíl 10 km pod 38 min</td><td>3:48</td></tr>
       </table>
-      <h3>Náběh kilometrů</h3>
+      <h3>Kilometry</h3>
       <table>
-        <tr><td>7.–13. 12.</td><td>40 km</td></tr>
-        <tr><td>14.–20. 12.</td><td>45 km</td></tr>
-        <tr><td>21.–27. 12. · Vánoce, lehčí</td><td>38 km</td></tr>
-        <tr><td>28. 12.–3. 1.</td><td>50 km</td></tr>
-        <tr><td>4.–10. 1.</td><td>55 km</td></tr>
-        <tr><td>Od 11. 1. · cyklus 4 týdnů</td><td>60 · 62 · 65 · 52</td></tr>
+        <tr><td>Každý týden</td><td>60 km</td></tr>
+        <tr><td>Úseky VO2max · týdny 1–3 / 4–6 / dál</td><td>4 · 5 · 6 × 1 km</td></tr>
+        <tr><td>Práh · týdny 1–3 / 4–6 / dál</td><td>3 × 8 · 10 · 12 min</td></tr>
+        <tr><td>Každý 4. týden · lehčí kvalita</td><td>o úsek míň, 3 × 8 min</td></tr>
       </table>
-      <p class="why">Každý 4. týden je o 20 % lehčí. Šlachy a kosti se přizpůsobují pomaleji než kondice. Když tě něco bolí víc než 2 dny, uber, nepřidávej.</p>
+      <p class="why">Skok z 30 na 60 km nesou hlavně Achilovky, holeně a chodidla. Když tě něco z toho bolí víc než 2 dny, uber Z2 běhy na polovinu, dokud bolest nezmizí.</p>
       <h3>RIR (kolik nechat v rezervě)</h3>
       <table>
         <tr><td>Po, Út, Čt, Pá/So · těžký silový</td><td>RIR 1–2</td></tr>
@@ -231,11 +229,10 @@ const START = new Date(2026,11,7); // pondělí 7. 12. 2026 = týden 1 nového p
 const DAYN = ["Neděle","Pondělí","Úterý","Středa","Čtvrtek","Pátek","Sobota"];
 const DAYS = ["Ne","Po","Út","St","Čt","Pá","So"];
 
-// ---------- kilometry: náběh 40 → 60, pak cyklus 60/62/65/52 ----------
-const RAMP=[40,45,38,50,55], CYCLE=[60,62,65,52];
-const target = w => w<=RAMP.length ? RAMP[w-1] : CYCLE[(w-RAMP.length-1)%4];
-const isLight = w => w===3 || (w>RAMP.length && (w-RAMP.length-1)%4===3);
-function vo2Reps(w){ let r = w<=3?4 : w<=6?5 : 6; if(isLight(w)&&w>3) r--; return r; }
+// ---------- kilometry: 60 km každý týden; každý 4. týden lehčí kvalita, km stejné ----------
+const target = w => 60;
+const isLight = w => w%4===0;
+function vo2Reps(w){ let r = w<=3?4 : w<=6?5 : 6; if(isLight(w)) r=Math.max(4,r-1); return r; }
 function thr(w){ if(w<=3||isLight(w)) return [3,8]; if(w<=6) return [3,10]; return [3,12]; }
 function kmPlan(w){
   const T=target(w), reps=vo2Reps(w), [n,m]=thr(w);
@@ -384,7 +381,7 @@ function render(){
   const d=selected, dow=d.getDay(), w=weekNo(d), s=get(d), t=today(), rest=isRest(d), p=dayPlan(d);
   const isToday = key(d)===key(t);
   $("hDate").textContent = isToday ? `Dnes · ${DAYN[dow]}` : `${DAYN[dow]} ${d.getDate()}. ${d.getMonth()+1}.`;
-  $("hWeek").textContent = `Týden ${w} · cíl ${target(w)} km` + (isLight(w)?" · lehčí týden":"");
+  $("hWeek").textContent = `Týden ${w} · cíl ${target(w)} km` + (isLight(w)?" · lehčí kvalita":"");
   $("streak").textContent = streak();
 
   // týdenní pás (po–ne) s plánovanými km
