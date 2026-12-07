@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="cs">
 <head>
 <meta charset="utf-8">
@@ -12,19 +12,17 @@
 <meta name="apple-mobile-web-app-title" content="Trénink">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
-</head>
-<body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap">
 <style>
-/* Layout: jednosloupcová mobilní apka — týdenní pás nahoře, dnešní karta, mini úkol, tahák dole */
+/* Layout: jednosloupcová mobilní apka — týdenní pás, kilometry týdne, dnešní karta, mini úkol, návyky, tahák */
 :root{
   --bg:#F3F4F1; --surface:#FFFFFF; --line:#DCDFD8; --fg:#16190F; --muted:#5E6456;
   --accent:#1F6B3A; --accent-ink:#FFFFFF; --accent-soft:#E2EEE5;
   --warn:#B4541A; --done:#1F6B3A; --miss:#C8CCC2;
   --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
   --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#10130E; --surface:#191D16; --line:#2C3227; --fg:#EEF1E9; --muted:#9CA392;
@@ -35,7 +33,8 @@
   --accent:#63C27F; --accent-ink:#0C1A10; --accent-soft:#1F2E22;
   --warn:#E89257; --done:#63C27F; --miss:#363C31; color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.45;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.45;-webkit-tap-highlight-color:transparent}
 .wrap{max-width:520px;margin:0 auto;padding-inline:16px;padding-block:14px 48px;display:flex;flex-direction:column;gap:14px}
 h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:.01em}
 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
@@ -45,18 +44,26 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:.0
 .streak b{font-size:2.4rem;color:var(--accent);font-variant-numeric:tabular-nums}
 .streak span{display:block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.wd{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 0 7px;text-align:center;font:inherit;color:var(--fg);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+.wd{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 0 7px;text-align:center;font:inherit;color:var(--fg);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
 .wd small{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .wd b{font-family:var(--display);font-size:1.15rem;font-variant-numeric:tabular-nums}
-.wd i{width:8px;height:8px;border-radius:50%;background:transparent;border:1.5px solid var(--miss)}
+.wd em{font-style:normal;font-size:.68rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.wd i{width:8px;height:8px;border-radius:50%;background:transparent;border:1.5px solid var(--miss);margin-top:2px}
 .wd.full i{background:var(--done);border-color:var(--done)}
 .wd.half i{background:linear-gradient(90deg,var(--done) 50%,transparent 50%);border-color:var(--done)}
 .wd.missed i{background:var(--miss)}
 .wd.sel{outline:2px solid var(--accent);outline-offset:1px}
 .wd.today small{color:var(--accent);font-weight:600}
-.wd:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wd.q em{color:var(--warn);font-weight:600}
+.wd.kd em{color:var(--accent);font-weight:600}
+.wd:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
 .eyebrow{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.kmhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.kmnum{font-family:var(--display);display:flex;align-items:baseline;gap:6px}
+.kmnum b{font-size:2.6rem;line-height:1;font-variant-numeric:tabular-nums}
+.kmnum span{font-size:1.3rem;color:var(--muted)}
+.kmleft{font-size:.9rem;color:var(--muted);text-align:right}
 .dayhead{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
 .dayhead h2{font-size:1.9rem;line-height:1.05}
 .pill{font-size:.78rem;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
@@ -70,6 +77,14 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:.0
 .check .t{display:flex;flex-direction:column;min-width:0}
 .check .t b{font-weight:600}
 .check .t small{color:var(--muted);font-size:.85rem}
+.restbtn{font:600 1rem var(--display);letter-spacing:.04em;text-transform:uppercase;padding:10px 12px;border-radius:10px;border:1px dashed var(--muted);background:transparent;color:var(--fg);cursor:pointer;width:100%}
+.restbtn.on{border-style:solid;border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.restbtn:disabled{opacity:.5;cursor:default}
+.kmrow{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.kmrow label{flex:1;font-weight:600}
+.kmrow label small{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
+.kmrow input{width:5.2em;font:600 1.3rem var(--display);text-align:right;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font-variant-numeric:tabular-nums}
+.kmrow span{color:var(--muted)}
 details{border-top:1px solid var(--line);padding-top:10px}
 summary{cursor:pointer;font-weight:600;color:var(--accent);list-style:none}
 summary::-webkit-details-marker{display:none}
@@ -106,32 +121,50 @@ details[open] summary::before{content:"▾ ";}
 .done-banner.show{display:block}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
-
+</head>
+<body>
 <div class="wrap">
   <header class="top">
     <div>
       <h1 id="hDate">Dnes</h1>
-      <div class="sub" id="hWeek">Týden 1 mini úkolů</div>
+      <div class="sub" id="hWeek">Týden 1</div>
     </div>
     <div class="streak"><b id="streak">0</b><span>dní v řadě</span></div>
   </header>
 
   <nav class="week" id="week" aria-label="Dny v týdnu"></nav>
 
+  <section class="card" aria-labelledby="kmTitle">
+    <div class="kmhead">
+      <div>
+        <div class="eyebrow" id="kmTitle">Kilometry týdne</div>
+        <div class="kmnum"><b id="kmDone">0</b><span id="kmTarget">/ 40 km</span></div>
+      </div>
+      <div class="kmleft" id="kmLeft"></div>
+    </div>
+    <div class="bar"><div id="kmBar"></div></div>
+  </section>
+
   <div class="done-banner" id="banner">Den splněn ✓</div>
 
   <section class="card" id="mainCard">
     <div class="dayhead">
       <div>
-        <div class="eyebrow" id="dEyebrow">Hlavní trénink</div>
+        <div class="eyebrow">Hlavní trénink</div>
         <h2 id="dTitle">—</h2>
       </div>
       <span class="pill" id="dPill">—</span>
     </div>
+    <button class="restbtn" id="restBtn" type="button" aria-pressed="false" hidden>Dnes volno</button>
     <button class="check" id="cMain" type="button" aria-pressed="false">
       <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
       <span class="t"><b id="cMainLabel">Trénink hotový</b><small id="cMainSub">—</small></span>
     </button>
+    <div class="kmrow" id="kmRow">
+      <label for="kmIn">Naběháno dnes<small id="kmPlan">plán — km</small></label>
+      <input id="kmIn" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
+      <span>km</span>
+    </div>
     <label class="toggle" id="shortWrap"><input type="checkbox" id="short"> Málo času: dělám zkrácenou verzi (počítá se)</label>
     <details id="det">
       <summary>Rozpis tréninku</summary>
@@ -153,96 +186,140 @@ details[open] summary::before{content:"▾ ";}
 
   <section class="card tahak">
     <details>
-      <summary>Tahák: tempa, RIR, progrese</summary>
+      <summary>Tahák: tempa, náběh, RIR, kettlebelly</summary>
       <h3>Tempa (min/km)</h3>
       <table>
-        <tr><td>Z2 / lehce · mluvíš v celých větách</td><td>5:00–5:20</td></tr>
-        <tr><td>Regenerace · den po zápase</td><td>5:30+</td></tr>
-        <tr><td>Práh · mluvíš po slovech</td><td>4:05–4:15</td></tr>
-        <tr><td>Intervaly 4 min · nemluvíš</td><td>3:55–4:05</td></tr>
-        <tr><td>Cíl 10 km sub-40</td><td>3:59</td></tr>
+        <tr><td>Z2 · mluvíš v celých větách</td><td>5:00–5:20</td></tr>
+        <tr><td>Práh · mluvíš po slovech</td><td>4:00–4:08</td></tr>
+        <tr><td>VO2max · úseky 1 km · nemluvíš</td><td>3:40–3:45</td></tr>
+        <tr><td>Rovinky 20 s · svižně, uvolněně</td><td>—</td></tr>
+        <tr><td>Jarní cíl 10 km pod 38 min</td><td>3:48</td></tr>
       </table>
+      <h3>Náběh kilometrů</h3>
+      <table>
+        <tr><td>7.–13. 12.</td><td>40 km</td></tr>
+        <tr><td>14.–20. 12.</td><td>45 km</td></tr>
+        <tr><td>21.–27. 12. · Vánoce, lehčí</td><td>38 km</td></tr>
+        <tr><td>28. 12.–3. 1.</td><td>50 km</td></tr>
+        <tr><td>4.–10. 1.</td><td>55 km</td></tr>
+        <tr><td>Od 11. 1. · cyklus 4 týdnů</td><td>60 · 62 · 65 · 52</td></tr>
+      </table>
+      <p class="why">Každý 4. týden je o 20 % lehčí. Šlachy a kosti se přizpůsobují pomaleji než kondice. Když tě něco bolí víc než 2 dny, uber, nepřidávej.</p>
       <h3>RIR (kolik nechat v rezervě)</h3>
       <table>
-        <tr><td>Pondělí a neděle · tvrdé dny</td><td>RIR 1–2</td></tr>
-        <tr><td>Středa · doplňkový objem</td><td>RIR 2</td></tr>
-        <tr><td>Pátek · zítra hraješ</td><td>RIR 3–4</td></tr>
+        <tr><td>Po, Út, Čt, Pá/So · těžký silový</td><td>RIR 1–2</td></tr>
+        <tr><td>St a Ne · lehký silový</td><td>RIR 3–4</td></tr>
         <tr><td>Bench vždy · vratká lavice</td><td>RIR 2+</td></tr>
         <tr><td>Mini úkoly · kliky a shyby</td><td>RIR 2–3</td></tr>
       </table>
-      <h3>Progrese</h3>
-      <p class="why">Dáš horní hranici opakování při daném RIR, přidáš váhu (2,5 kg u osy) a spadneš na spodní hranici. U jednoruček nejdřív přidej opakování. Páteční cviky nezvyšuj nikdy. Mini úkoly rostou samy každý týden až do stropu.</p>
+      <h3>Kettlebelly 12 · 14 · 16 · 20 kg</h3>
+      <p class="why">Když dáš horní hranici opakování ve všech sériích, vezmi o krok těžší kettlebell. U nohou s 20 kg přidávej opakování a zpomal tempo dolů. Až to přestane stačit, kup 24 kg.</p>
+      <h3>Progrese u činek</h3>
+      <p class="why">Horní hranice opakování při daném RIR, pak přidej 2,5 kg na osu a spadni na spodní hranici. U jednoruček nejdřív přidej opakování.</p>
+      <h3>Pořadí v den běhu</h3>
+      <p class="why">Běh ráno, silový odpoledne, nebo silový hned po Z2 běhu. Těžké nohy nikdy před během.</p>
       <h3>Bílkoviny</h3>
-      <p class="why">140–155 g denně, 4 jídla po ~35 g. Svaly při stejné váze rostou pomalu (1,5–3 kg za rok), proto sleduj váhy na benchi a shyby se zátěží, ne váhu na váze.</p>
+      <p class="why">140–155 g denně, 4 jídla po ~35 g. Při 60 km týdně přidej sacharidy, hlavně po středě a neděli.</p>
     </details>
   </section>
 
-  <div class="status" id="status">Data jsou uložená v tomto telefonu · funguje i offline</div>
+  <div class="status" id="status">Ukládám v tomto zařízení</div>
 </div>
 
 <script>
-const START = new Date(2026,9,12); // pondělí 12. 10. 2026 = týden 1
+const START = new Date(2026,11,7); // pondělí 7. 12. 2026 = týden 1 nového plánu
 const DAYN = ["Neděle","Pondělí","Úterý","Středa","Čtvrtek","Pátek","Sobota"];
 const DAYS = ["Ne","Po","Út","St","Čt","Pá","So"];
 
-const PLAN = {
- 1:{title:"Běh + tlak",pill:"70 + 40 min · střední",hi:false,label:"Běh + Tlak 1 hotový",
-  blocks:[
-   {h:"Kombinovaný běh · 70 min",ex:[["Rozklus","volně","10 min"],["Prahový blok","4:05–4:15/km","20 min"],["Z2 blok","5:00–5:15/km","40 min"]]},
-   {h:"Tlak 1 · prsa, ramena, triceps · 40 min",ex:[["Bench","4 × 6 · RIR 2","57,5 kg"],["Vojenský tlak s osou","4 × 6 · RIR 2","35 kg"],["Rozpažky s jednoručkami","3 × 12 · RIR 1","2×12,5 kg"],["Dipy","3 × 10 · RIR 1","vlastní"],["Upažování","4 × 15 · RIR 1","2×7,5 kg"],["Francouzský tlak","3 × 12 · RIR 1","12,5 kg"],["Nordic curl","2 × 5 · pojistka","vlastní"]]}],
-  short:"Běh 10 rozklus + 20 práh + 15 Z2. Silový: bench, vojenský tlak, upažování, nordic curl.",
-  notes:[["Odstup","Silový ráno, nebo aspoň 4 hodiny od běhu. Když to nejde, silový první a běh po něm."],["Kontrola běhu","V Z2 mluvíš v celých větách."]]},
- 2:{title:"Jen fotbal",pill:"17:00–20:30 · vysoká",hi:true,label:"Fotbal odchozený",
-  blocks:[{h:"Večer",ex:[["Trénink U9","počítej jako zátěž","17:00"],["Vlastní trénink","","19:00"]]}],
-  short:null,notes:[["Úkol dne","Jídlo připravené ráno, snědené v autě cestou z tréninku."]]},
- 3:{title:"Intervaly + tah",pill:"50 + 25 min · maximální",hi:true,label:"Intervaly + Tah 2 hotové",
-  blocks:[
-   {h:"VO2max intervaly · 50 min",ex:[["Rozklus","volně + 4× 20 m rozběh","15 min"],["4 × interval","3:55–4:05/km, mezi nimi 3 min klus","4 × 4 min"],["Výklus","volně","10 min"]]},
-   {h:"Tah 2 · záda, ramena, core · 25 min",ex:[["Shyby","3 × 8 · RIR 2 · klidně venku","vlastní"],["Veslování jednoruč","3 × 12 / ruku · RIR 2","15 kg"],["Upažování","3 × 15 · RIR 2","2×7,5 kg"],["Bicepsový zdvih","3 × 12 · RIR 2","2×12,5 kg"],["Kolena k břichu ve visu","3 × 12","vlastní"]]}],
-  short:"10 rozklus + 3 intervaly + 5 výklus. Silový: shyby, upažování, biceps.",
-  notes:[["Když jsi unavený","Po tvrdém úterku jen 3 intervaly a silovou část zkrať na shyby a upažování."],["Progrese","Za 4–6 týdnů přidej pátý interval, ne rychlejší tempo."]]},
- 4:{title:"Jen fotbal",pill:"17:00–20:30 · vysoká",hi:true,label:"Fotbal odchozený",
-  blocks:[{h:"Večer",ex:[["Trénink U9","počítej jako zátěž","17:00"],["Vlastní trénink","","19:00"]]}],
-  short:null,notes:[["Kontrola","Když se ve čtvrtek na hřišti cítíš mrtvý dva týdny po sobě, uber ve středě."]]},
- 5:{title:"Lehký tlak + výbušnost",pill:"28 min · nízká",hi:false,label:"Tlak 2 + výbušnost hotové",
-  blocks:[
-   {h:"Tlak 2 · prsa a ramena · lehce",ex:[["Bench","3 × 12 · RIR 3","45 kg"],["Rozpažky s jednoručkami","3 × 15 · RIR 3","2×10 kg"],["Upažování","3 × 15 · RIR 2","2×7,5 kg"]]},
-   {h:"Výbušnost · před zápasem",ex:[["Kettlebell swing","4 × 10 · výbušně z boků","KB"],["Akcelerace 20 m","4 × · 90 % rychlosti","plná pauza"]]}],
-  short:"Zápasy U9 v pátek? Nech jen swing a akcelerace. Osm minut.",
-  notes:[["Pravidlo","Odcházíš svěží, ne uhoněný. Nic tady nesmí bolet v sobotu."]]},
- 6:{title:"Zápas",pill:"90 min · maximální",hi:true,label:"Zápas + vlastní rozcvička",
-  blocks:[
-   {h:"Před zápasem · vlastní rozcvička",ex:[["Klus","volně","5 min"],["Dynamická mobilita","kyčle, hamstringy","3 min"],["Akcelerace 30 m","4 × · 90 %","—"]]},
-   {h:"Po zápase · do hodiny",ex:[["Chůze","nezastavit se hned","10 min"],["Jídlo","bílkoviny + sacharidy","do 60 min"]]}],
-  short:null,notes:[["Nevynechávej","Rozcvičku si dodělej sám, i když tým dělá svoji."]]},
- 0:{title:"Tah: záda a biceps",pill:"40 min · střední",hi:false,label:"Tah 1 hotový",
-  blocks:[
-   {h:"Tah 1 · záda, biceps, zadní ramena · 40 min",ex:[["Shyby","4 × 6–8 · RIR 1–2","+5 kg"],["Veslování v předklonu","4 × 8 · RIR 2 · s osou","45 kg"],["Veslování jednoruč","3 × 10 / ruku · RIR 1–2","15 kg"],["Rozpažky v předklonu","3 × 15 · RIR 1","2×7,5 kg"],["Bicepsový zdvih s osou","3 × 10 · RIR 1","30 kg"],["Kladivový zdvih","3 × 12 · RIR 1","2×12,5 kg"]]},
-   {h:"Volitelně",ex:[["Regenerační klus","pod 5:30/km","25 min"]]}],
-  short:null,notes:[["Kde tlačit","Poslední série shybů a veslování RIR 1. Jeden v rezervě, ne nula."],["Pravidlo","Nohy dnes nula. Zítra tě čeká 70min běh."]]}
-};
+// ---------- kilometry: náběh 40 → 60, pak cyklus 60/62/65/52 ----------
+const RAMP=[40,45,38,50,55], CYCLE=[60,62,65,52];
+const target = w => w<=RAMP.length ? RAMP[w-1] : CYCLE[(w-RAMP.length-1)%4];
+const isLight = w => w===3 || (w>RAMP.length && (w-RAMP.length-1)%4===3);
+function vo2Reps(w){ let r = w<=3?4 : w<=6?5 : 6; if(isLight(w)&&w>3) r--; return r; }
+function thr(w){ if(w<=3||isLight(w)) return [3,8]; if(w<=6) return [3,10]; return [3,12]; }
+function kmPlan(w){
+  const T=target(w), reps=vo2Reps(w), [n,m]=thr(w);
+  const [wu,cd] = (w<=3||isLight(w)) ? [2.0,1.0] : [2.4,1.6]; // rozklus / výklus v km
+  const st=Math.round(wu+reps+(reps-1)*0.55+cd);        // úseky 1 km + klusy 3 min
+  const ne=Math.round(wu+n*m/4.07+(n-1)*0.4+cd);        // prahové bloky + klusy 2 min
+  const rest=T-st-ne, W={2:7,4:9,5:9}, SW=38;            // Z2 dny: Po 13 : Út 7 : Čt 9 : Pá/So 9
+  const k={3:st,0:ne}; let tot=0;
+  [2,4,5].forEach(d=>{ k[d]=Math.round(rest*W[d]/SW); tot+=k[d]; });
+  k[1]=rest-tot; k[6]=k[5];
+  return k;
+}
 
-// Mini úkoly: každý týden o kus víc, se stropem
+const Z2="5:00–5:20/km · celé věty";
+const FUTSAL=["Futsal dnes?","Z2 zkrať na 5 km nebo ho vynech. Silový nech."];
+const ORDER=["Pořadí","Běh ráno, silový odpoledne. Nebo silový hned po běhu."];
+
+function plan(dow,w){
+  const k=kmPlan(w), reps=vo2Reps(w), [n,m]=thr(w), easyW=(w<=3||isLight(w));
+  const WU=easyW?"10 min":"12 min", CD=easyW?"5 min":"8 min";
+  switch(dow){
+   case 1: return {title:"Delší Z2 + tah",km:k[1],pill:`${k[1]} km Z2 · těžký silový`,hi:false,label:"Běh + tah hotové",
+    blocks:[
+     {h:`Delší Z2 · ${k[1]} km`,ex:[["Z2",Z2,`${k[1]} km`],["Rovinky na konci","6 × 20 s svižně, volně dojít","6×"]]},
+     {h:"Tah · záda, biceps · těžce · 40 min",ex:[["Shyby se zátěží","4 × 5–6 · RIR 1–2","+5 kg"],["Veslování v předklonu s osou","4 × 8 · RIR 2","45 kg"],["Veslování s kettlebellem jednoruč","3 × 10 / ruku · RIR 1–2","KB 20"],["Rozpažky v předklonu","3 × 15 · RIR 1","2×7,5 kg"],["Bicepsový zdvih s osou","3 × 10 · RIR 1","30 kg"],["Nošení kettlebellu jednoruč","3 × 40 m / ruku · trup rovně","KB 20"]]}],
+    short:`Z2 ${Math.min(k[1],6)} km. Silový: shyby, veslování s osou, nošení kettlebellu.`,
+    notes:[ORDER,FUTSAL]};
+   case 2: return {title:"Z2 + tlak",km:k[2],pill:`${k[2]} km Z2 · těžký silový`,hi:false,label:"Běh + tlak hotové",
+    blocks:[
+     {h:`Z2 · ${k[2]} km`,ex:[["Z2",Z2,`${k[2]} km`]]},
+     {h:"Tlak · prsa, ramena, triceps · těžce · 40 min",ex:[["Bench","4 × 6 · RIR 2","57,5 kg"],["Vojenský tlak s osou","4 × 6 · RIR 2","35 kg"],["Tlak s kettlebellem jednoruč vestoje","3 × 8 / ruku · RIR 2","KB 16"],["Dipy","3 × 10 · RIR 1","vlastní"],["Upažování","4 × 15 · RIR 1","2×7,5 kg"],["Francouzský tlak","3 × 12 · RIR 1","12,5 kg"]]}],
+    short:`Z2 ${Math.min(k[2],5)} km. Silový: bench, vojenský tlak, dipy.`,
+    notes:[["Pravidlo","Nohy dnes nula. Zítra jsou intervaly."],FUTSAL]};
+   case 3: return {title:"VO2max + lehký silový",km:k[3],pill:`${k[3]} km · maximální`,hi:true,label:"Intervaly + lehký silový hotové",
+    blocks:[
+     {h:`VO2max · ${k[3]} km`,ex:[["Rozklus","volně + 4 × 20 m rozběh",WU],[`${reps} × 1 km`,"3:40–3:45/km · mezi úseky 3 min klus",`${reps}×`],["Výklus","volně",CD]]},
+     {h:"Lehký silový · 15 min · RIR 3–4",ex:[["Turecký vstávání (get-up)","3 × 2 / stranu · pomalu","KB 12–14"],["Halo s kettlebellem","2 × 10 / směr","KB 12"],["Dead bug","3 × 10 / stranu","vlastní"],["Mobilita kyčlí","volně","5 min"]]}],
+    short:`Jen ${Math.max(3,reps-2)} úseky po 1 km. Silový vynech.`,
+    notes:[["Kontrola","Když poslední úsek nedáš do 3:47, příště o úsek míň. Tempo nezpomaluj."],["Progrese","Úseky přibývají samy: 4 → 5 → 6. Tempo zůstává."]]};
+   case 4: return {title:"Z2 + nohy s kettlebelly",km:k[4],pill:`${k[4]} km Z2 · těžký silový`,hi:false,label:"Běh + nohy hotové",
+    blocks:[
+     {h:`Z2 · ${k[4]} km`,ex:[["Z2",Z2,`${k[4]} km`]]},
+     {h:"Nohy · kettlebelly · těžce · 40 min",ex:[["Goblet dřep","4 × 8 · 3 s dolů, 1 s pauza dole","KB 20"],["Bulharský dřep","3 × 8 / nohu · RIR 2","KB 20"],["Rumunský mrtvý tah na jedné noze","3 × 8 / nohu · RIR 2","KB 20"],["Swing jednoruč","4 × 10 / ruku · výbušně z boků","KB 20"],["Výpony na jedné noze","3 × 15 · pomalu dolů","KB 20"],["Nordic curl","2 × 5 · pojistka hamstringů","vlastní"]]}],
+    short:`Z2 ${Math.min(k[4],5)} km. Silový: goblet dřep, bulharský dřep, swing.`,
+    notes:[["Pořadí","Běh ráno, nohy odpoledne. Těžké nohy nikdy před během."],["Proč dnes","Do nedělního prahu mají nohy 3 dny."],FUTSAL]};
+   case 5: case 6: return {title:"Z2 + kettlebell celé tělo",km:k[5],pill:`${k[5]} km Z2 · těžký silový`,hi:false,label:"Běh + celé tělo hotové",
+    blocks:[
+     {h:`Z2 · ${k[5]} km`,ex:[["Z2",Z2,`${k[5]} km`],["Rovinky na konci","4 × 20 s","4×"]]},
+     {h:"Celé tělo · kettlebelly · těžce · 30 min",ex:[["Nadhoz a tlak (clean & press)","4 × 6 / ruku · RIR 2","KB 16"],["Veslování v kliku (renegade row)","3 × 8 / ruku","KB 14"],["Swing obouruč","3 × 15 · výbušně","KB 20"],["Windmill","3 × 5 / stranu · pomalu","KB 12"],["Kolena k břichu ve visu","3 × 12","vlastní"]]}],
+    short:`Z2 ${Math.min(k[5],5)} km. Silový: nadhoz a tlak, swing.`,
+    notes:[["Volno","Pátek, nebo sobota je volno. Klikni nahoře na Dnes volno."],["Před nedělí","Z nohou jen swing, žádné dřepy. V neděli je práh."],FUTSAL]};
+   case 0: return {title:"Práh + lehký silový",km:k[0],pill:`${k[0]} km · vysoká`,hi:true,label:"Práh + lehký silový hotové",
+    blocks:[
+     {h:`Práh · ${k[0]} km`,ex:[["Rozklus","volně",WU],[`${n} × ${m} min`,"4:00–4:08/km · mezi bloky 2 min klus",`${n}×${m}′`],["Výklus","volně",CD]]},
+     {h:"Lehký silový · 15 min · RIR 3–4",ex:[["Shyby","3 × 5 · lehce","vlastní"],["Boční plank","3 × 30 s / stranu","—"],["Kolena k břichu ve visu","2 × 12","vlastní"],["Mobilita kyčlí a lýtek","volně","5 min"]]}],
+    short:`Jen ${n-1} prahové bloky. Silový vynech.`,
+    notes:[["Kontrola","Práh = mluvíš po slovech. Když tempo padá přes 4:10, zkrať poslední blok."],["Progrese","Bloky se prodlužují samy: 8 → 10 → 12 min."]]};
+  }
+}
+const REST={title:"Volno",km:0,pill:"regenerace",hi:false,label:"Volno dodrženo",
+  blocks:[{h:"Dnes",ex:[["Procházka","volně","20–40 min"],["Mobilita","kyčle, lýtka, hrudní páteř","10 min"]]}],
+  short:null,notes:[["Pravidlo","Žádný běh, žádný silový. Tělo dnes roste."]]};
+
+// ---------- mini úkoly: každý týden o kus víc, se stropem ----------
 function mini(dow, w){
   const k=w-1;
   switch(dow){
-   case 1: { const s=Math.min(40+5*k,60);
-     return {type:"check",title:`Vis na hrazdě 3 × ${s} s`,why:"Silnější úchop a zdravá ramena = víc opakování ve shybech. Prsa dnes nepřidávám, 7 sérií v pondělí je strop, další série by už nic nepřidaly.",label:`3 × ${s} s visu hotovo`}; }
-   case 2: { const t=Math.min(100+10*k,150);
-     return {type:"count",title:`${t} kliků přes den`,target:t,steps:[10,20,25],why:"Třetí podnět pro prsa a triceps mezi pondělím a pátkem. Série po 20–25, vždy 2–3 v rezervě. Horní tělo máš dnes čerstvé, fotbal jde po nohách."}; }
+   case 1: { const s=Math.min(45+5*k,60);
+     return {type:"check",title:`Vis na hrazdě 3 × ${s} s`,why:"Silnější úchop a zdravá ramena = víc opakování ve shybech se zátěží.",label:`3 × ${s} s visu hotovo`}; }
+   case 2: { const r=Math.min(15+2*k,25);
+     return {type:"check",title:`Výpony na jedné noze 3 × ${r}`,why:"Lýtka a Achilovka nesou každý kilometr navíc. Při náběhu na 60 km se přetěžují nejčastěji. Dolů pomalu, 3 sekundy.",label:`3 × ${r} na každou nohu hotovo`}; }
    case 3: { const s=Math.min(60+10*k,90);
-     return {type:"check",title:`Plank 3 × ${s} s`,why:"Pevný trup = stabilnější bench, vojenský tlak i běh. Málo únavy, do intervalů a tahu se vejde.",label:`3 × ${s} s planku hotovo`}; }
-   case 4: { const t=Math.min(30+5*k,50);
-     return {type:"count",title:`${t} shybů přes den`,target:t,steps:[1,3,5],why:"Shyby se zlepšují častým tréninkem bez únavy. Série po 4–5, jen asi polovina tvého maxima, nikdy do selhání. Do nedělního těžkého tahu se stihneš zregenerovat."}; }
-   case 5: { const r=Math.min(12+k,20);
-     return {type:"check",title:`Diamantové kliky 3 × ${r}`,why:"Triceps má v plánu nejméně sérií (6 týdně). Tohle ho dorovná a nohy před zápasem nezatíží.",label:`3 × ${r} diamantových kliků hotovo`}; }
-   case 6: return {type:"check",title:"Jídlo do 60 minut po zápase",why:"Bílkoviny + sacharidy hned po zápase. Bez toho se sval po nejtvrdší zátěži týdne neopraví a pondělí bude těžké.",label:"Snědeno do hodiny"};
-   case 0: return {type:"check",title:"Zapiš shyby se zátěží a váhu na benchi",why:"Sval roste pomalu, takže ho musíš měřit výkonem. Když dva týdny stojí váhy, je čas něco změnit.",label:"Zapsáno do poznámek"};
+     return {type:"check",title:`Plank 3 × ${s} s`,why:"Pevný trup drží techniku na konci úseků i ve třetím prahovém bloku.",label:`3 × ${s} s planku hotovo`}; }
+   case 4: { const t=Math.min(40+5*k,60);
+     return {type:"count",title:`${t} shybů přes den`,target:t,steps:[1,3,5],why:"Shyby se zlepšují častým tréninkem bez únavy. Série po 4–5, asi polovina maxima, nikdy do selhání."}; }
+   case 5: { const t=Math.min(120+10*k,150);
+     return {type:"count",title:`${t} kliků přes den`,target:t,steps:[10,20,25],why:"Třetí podnět pro prsa a triceps po úterním benchi. Série po 20–25, vždy 2–3 v rezervě."}; }
+   case 6: return {type:"check",title:"Strečink 10 minut",why:"Lýtka, hamstringy a flexory kyčle. Při 60 km týdně se zkracují. Klidně večer u televize.",label:"10 minut strečinku hotovo"};
+   case 0: return {type:"check",title:"Zapiš váhy: bench, shyby, kettlebelly",why:"Kilometry se sčítají samy, váhy ne. Když dva týdny stojí, je čas něco změnit.",label:"Zapsáno do poznámek"};
   }
 }
 
 // ---------- stav ----------
-let store = {};      // "YYYY-MM-DD" -> {main, short, mini, miniCount, protein, sleep}
+let store = {};      // "YYYY-MM-DD" -> {main, short, mini, miniCount, protein, sleep, km, rest}
 let docRefFor = null;
 let selected = new Date(); selected.setHours(0,0,0,0);
 const LS="miraTrenink.v1";
@@ -250,21 +327,33 @@ try{ store = JSON.parse(localStorage.getItem(LS)||"{}")||{}; }catch(e){ store={}
 
 const key = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const today = () => { const t=new Date(); t.setHours(0,0,0,0); return t; };
-const weekNo = d => Math.max(1, Math.floor((d-START)/864e5/7)+1);
+const dayDiff = (a,b) => Math.round((a-b)/864e5);
+const weekNo = d => Math.max(1, Math.floor(dayDiff(d,START)/7)+1);
 const addDays=(d,n)=>{const x=new Date(d); x.setDate(x.getDate()+n); return x;};
 const get = d => store[key(d)] || {};
+const monday = d => addDays(d, -((d.getDay()+6)%7));
+const fmt = x => (Math.round(x*10)/10).toLocaleString("cs-CZ");
+
+// volno v pátek nebo v sobotu: druhý z dvojice
+function partner(d){ const dow=d.getDay(); return dow===5?addDays(d,1):dow===6?addDays(d,-1):null; }
+const isRest = d => (d.getDay()===5||d.getDay()===6) && !!get(d).rest;
+const dayPlan = d => isRest(d) ? REST : plan(d.getDay(), weekNo(d));
 
 function miniDone(d){ const m=mini(d.getDay(),weekNo(d)), s=get(d);
   return m.type==="count" ? (s.miniCount||0) >= m.target : !!s.mini; }
-function dayState(d){ const s=get(d); const a=!!s.main, b=miniDone(d);
-  return a&&b ? "full" : (a||b ? "half" : "none"); }
-
+function dayState(d){
+  const s=get(d);
+  if(d<START){ const a=!!s.main, b=!!s.mini||(s.miniCount||0)>0; return a&&b?"full":(a||b?"half":"none"); }
+  const a=!!s.main||isRest(d), b=miniDone(d);
+  return a&&b ? "full" : (a||b ? "half" : "none");
+}
 function streak(){
   let d=today(), n=0;
   if(dayState(d)!=="full") d=addDays(d,-1);
-  while(d>=addDays(START,-60) && dayState(d)==="full"){ n++; d=addDays(d,-1); }
+  while(d>=addDays(START,-90) && dayState(d)==="full"){ n++; d=addDays(d,-1); }
   return n;
 }
+function weekKm(d){ const mon=monday(d); let s=0; for(let i=0;i<7;i++){ s+=+get(addDays(mon,i)).km||0; } return s; }
 
 const timers={};
 function save(d){
@@ -273,7 +362,7 @@ function save(d){
   if(!docRefFor) return;
   clearTimeout(timers[k]);
   timers[k]=setTimeout(async()=>{
-    try{ await docRefFor(k).set(store[k]||{}); 0; }
+    try{ await docRefFor(k).set(store[k]||{}); setStatus("Uloženo · synchronizuje se mezi zařízeními"); }
     catch(e){ setStatus("Uložení selhalo, zkusím to při další změně"); }
   },500);
 }
@@ -283,7 +372,6 @@ function setStatus(t){ document.getElementById("status").textContent=t; }
 // ---------- render ----------
 const $=id=>document.getElementById(id);
 function setCheck(btn,on){ btn.classList.toggle("on",on); btn.setAttribute("aria-pressed",on?"true":"false"); }
-
 function checkBtn(id,label,sub,on,fn){
   const b=document.createElement("button"); b.type="button"; b.className="check"; b.id=id;
   b.innerHTML=`<span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="t"><b></b><small></small></span>`;
@@ -293,36 +381,60 @@ function checkBtn(id,label,sub,on,fn){
 }
 
 function render(){
-  const d=selected, dow=d.getDay(), w=weekNo(d), p=PLAN[dow], s=get(d), t=today();
+  const d=selected, dow=d.getDay(), w=weekNo(d), s=get(d), t=today(), rest=isRest(d), p=dayPlan(d);
   const isToday = key(d)===key(t);
   $("hDate").textContent = isToday ? `Dnes · ${DAYN[dow]}` : `${DAYN[dow]} ${d.getDate()}. ${d.getMonth()+1}.`;
-  $("hWeek").textContent = `Týden ${w} mini úkolů`;
+  $("hWeek").textContent = `Týden ${w} · cíl ${target(w)} km` + (isLight(w)?" · lehčí týden":"");
   $("streak").textContent = streak();
 
-  // týdenní pás (po–ne)
-  const mon = addDays(d, -((dow+6)%7));
-  const wk=$("week"); wk.innerHTML="";
+  // týdenní pás (po–ne) s plánovanými km
+  const mon=monday(d), wk=$("week"); wk.innerHTML="";
   for(let i=0;i<7;i++){
-    const x=addDays(mon,i), st=dayState(x), b=document.createElement("button");
+    const x=addDays(mon,i), st=dayState(x), b=document.createElement("button"), xd=x.getDay();
     b.type="button"; b.className="wd";
     if(st==="full") b.classList.add("full"); else if(st==="half") b.classList.add("half");
     else if(x<t) b.classList.add("missed");
     if(key(x)===key(d)) b.classList.add("sel");
     if(key(x)===key(t)) b.classList.add("today");
-    b.innerHTML=`<small>${DAYS[x.getDay()]}</small><b>${x.getDate()}</b><i></i>`;
-    b.setAttribute("aria-label",`${DAYN[x.getDay()]} ${x.getDate()}. ${x.getMonth()+1}.`);
+    if(xd===3||xd===0) b.classList.add("q");
+    const xp=dayPlan(x), done=+get(x).km||0;
+    const lab = isRest(x) ? "volno" : (done ? `${fmt(done)} km` : `${xp.km} km`);
+    if(done) b.classList.add("kd");
+    b.innerHTML=`<small>${DAYS[xd]}</small><b>${x.getDate()}</b><em></em><i></i>`;
+    b.querySelector("em").textContent=lab;
+    b.setAttribute("aria-label",`${DAYN[xd]} ${x.getDate()}. ${x.getMonth()+1}., ${isRest(x)?"volno":xp.km+" km"}`);
     b.onclick=()=>{ selected=x; render(); };
     wk.appendChild(b);
   }
 
+  // kilometry týdne
+  const T=target(w), done=weekKm(d);
+  $("kmDone").textContent=fmt(done);
+  $("kmTarget").textContent=`/ ${T} km`;
+  $("kmBar").style.width=Math.min(100,done/T*100)+"%";
+  $("kmLeft").textContent = done>=T ? "Cíl týdne splněn" : `Zbývá ${fmt(T-done)} km`;
+
   // hlavní trénink
-  $("dEyebrow").textContent = "Hlavní trénink";
   $("dTitle").textContent=p.title;
   $("dPill").textContent=p.pill; $("dPill").classList.toggle("hi",p.hi);
+  const rb=$("restBtn"), pr=partner(d);
+  rb.hidden = !pr;
+  if(pr){
+    const other=!!get(pr).rest;
+    rb.disabled = other && !rest;
+    rb.textContent = rest ? "Volno ✓ · klikni pro zrušení" : (other ? `Volno už máš ${pr.getDay()===5?"v pátek":"v sobotu"}` : "Dnes volno (Pá nebo So)");
+    setCheck(rb,rest);
+    rb.onclick=()=>update(d,{rest:!rest});
+  }
+  $("cMain").hidden=rest;
   $("cMainLabel").textContent=p.label;
   $("cMainSub").textContent = s.short ? "Zkrácená verze · počítá se" : "Klikni, až budeš mít hotovo";
   setCheck($("cMain"), !!s.main);
   $("cMain").onclick=()=>update(d,{main:!s.main});
+  $("kmRow").hidden=rest;
+  $("kmPlan").textContent=`plán ${p.km} km`;
+  const ki=$("kmIn"); ki.value = s.km ? fmt(s.km) : "";
+  ki.onchange=e=>{ const v=parseFloat(String(e.target.value).replace(",",".")); update(d,{km: isFinite(v)&&v>0 ? Math.round(v*10)/10 : 0}); };
   $("shortWrap").hidden=!p.short;
   $("short").checked=!!s.short;
   $("short").onchange=e=>update(d,{short:e.target.checked});
@@ -355,23 +467,40 @@ function render(){
     mb.appendChild(checkBtn("cMini",m.label,"",!!s.mini,()=>update(d,{mini:!s.mini})));
   }
 
-  // každodenní návyky (nepočítají se do série, ale jsou vidět)
+  // každodenní návyky
   const hb=$("habits"); hb.innerHTML="";
   hb.appendChild(checkBtn("cProt","Bílkoviny 140 g","4 jídla po ~35 g",!!s.protein,()=>update(d,{protein:!s.protein})));
-  hb.appendChild(checkBtn("cSleep","Spát do 22:30","Bez spánku sval neroste",!!s.sleep,()=>update(d,{sleep:!s.sleep})));
+  hb.appendChild(checkBtn("cSleep","Spát do 22:30","Regenerace při 60 km týdně",!!s.sleep,()=>update(d,{sleep:!s.sleep})));
 
   $("banner").classList.toggle("show", dayState(d)==="full");
 }
 
 render();
 
+// ---------- synchronizace přes claude.ai (když je k dispozici) ----------
+(async()=>{
+  try{
+    if(!window.claude || !window.claude.use) return;
+    const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);
+    if(!db||!user) return;
+    const uid=await user.id(); if(!uid) return;
+    const col=db.collection("data/users/"+uid);
+    docRefFor = k => col.doc(k);
+    col.onSnapshot(snap=>{
+      const local={...store};
+      snap.docs.forEach(doc=>{ if(doc.exists) store[doc.id]=doc.data(); });
+      Object.keys(local).forEach(k=>{ if(!snap.docs.some(x=>x.id===k)){ store[k]=local[k]; const [y,mo,da]=k.split("-").map(Number); save(new Date(y,mo-1,da)); } });
+      try{ localStorage.setItem(LS, JSON.stringify(store)); }catch(e){}
+      setStatus("Synchronizováno · stejná data v mobilu i v počítači");
+      render();
+    },()=>setStatus("Synchronizace nedostupná, ukládám v tomto zařízení"));
+  }catch(e){}
+})();
 
 // po půlnoci přepni na nový den
-setInterval(()=>{ const t=today(); if(key(selected)!==key(t) && Date.now()-lastTap>3*60e3){ selected=t; render(); } },60e3);
 let lastTap=Date.now(); document.addEventListener("click",()=>lastTap=Date.now());
-
+setInterval(()=>{ const t=today(); if(key(selected)!==key(t) && Date.now()-lastTap>3*60e3 && document.activeElement!==$("kmIn")){ selected=t; render(); } },60e3);
 if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{})); }
 </script>
-
 </body>
 </html>
