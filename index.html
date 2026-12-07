@@ -95,6 +95,9 @@ details[open] summary::before{content:"▾ ";}
 .ex{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:7px 0;border-bottom:1px dashed var(--line)}
 .ex:last-child{border-bottom:0}
 .ex span{color:var(--muted);font-size:.86rem;grid-column:1}
+.vid{display:inline-block;margin-left:6px;padding:1px 8px;border:1px solid var(--line);border-radius:99px;font-size:.78rem;font-weight:600;color:var(--accent);text-decoration:none;white-space:nowrap;vertical-align:1px}
+.vid:active{background:var(--accent-soft)}
+.minivid{margin:0}
 .ex em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums;grid-row:1/3;grid-column:2;align-self:center;text-align:right}
 .note{font-size:.9rem;background:var(--bg);border-radius:10px;padding:10px 12px}
 .note b{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
@@ -246,6 +249,43 @@ function kmPlan(w){
   return k;
 }
 
+// ukázky cviků: odkaz na vyhledávání videa na YouTube
+const VID={
+ "Rovinky na konci":"running strides drill",
+ "Shyby se zátěží":"weighted pull up proper form","Shyby":"pull up proper form",
+ "Veslování v předklonu s osou":"barbell bent over row proper form",
+ "Veslování s kettlebellem jednoruč":"kettlebell single arm row form",
+ "Rozpažky v předklonu":"bent over dumbbell reverse fly form",
+ "Bicepsový zdvih s osou":"barbell curl proper form",
+ "Nošení kettlebellu jednoruč":"kettlebell suitcase carry",
+ "Bench":"bench press proper form",
+ "Vojenský tlak s osou":"barbell overhead press proper form",
+ "Tlak s kettlebellem jednoruč vestoje":"single arm kettlebell overhead press form",
+ "Dipy":"parallel bar dips proper form",
+ "Upažování":"dumbbell lateral raise proper form",
+ "Francouzský tlak":"lying triceps extension skull crusher form",
+ "Turecký vstávání (get-up)":"kettlebell turkish get up tutorial",
+ "Halo s kettlebellem":"kettlebell halo exercise",
+ "Dead bug":"dead bug exercise proper form",
+ "Mobilita kyčlí":"hip mobility routine for runners",
+ "Mobilita kyčlí a lýtek":"hip and calf mobility routine runners",
+ "Mobilita":"hip and thoracic spine mobility routine",
+ "Goblet dřep":"kettlebell goblet squat proper form",
+ "Bulharský dřep":"bulgarian split squat kettlebell form",
+ "Rumunský mrtvý tah na jedné noze":"single leg romanian deadlift kettlebell form",
+ "Swing jednoruč":"single arm kettlebell swing form",
+ "Výpony na jedné noze":"single leg calf raise kettlebell",
+ "Nordic curl":"nordic hamstring curl beginner",
+ "Nadhoz a tlak (clean & press)":"kettlebell clean and press form",
+ "Veslování v kliku (renegade row)":"kettlebell renegade row form",
+ "Swing obouruč":"two hand kettlebell swing proper form",
+ "Windmill":"kettlebell windmill form",
+ "Kolena k břichu ve visu":"hanging knee raise proper form",
+ "Boční plank":"side plank proper form"
+};
+const yt=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
+function vidLink(q){ const a=document.createElement("a"); a.className="vid"; a.href=yt(q); a.target="_blank"; a.rel="noopener"; a.textContent="▶ ukázka"; return a; }
+
 const Z2="5:00–5:20/km · celé věty";
 const FUTSAL=["Futsal dnes?","Z2 zkrať na 5 km nebo ho vynech. Silový nech."];
 const ORDER=["Pořadí","Běh ráno, silový odpoledne. Nebo silový hned po běhu."];
@@ -301,16 +341,16 @@ function mini(dow, w){
   const k=w-1;
   switch(dow){
    case 1: { const s=Math.min(45+5*k,60);
-     return {type:"check",title:`Vis na hrazdě 3 × ${s} s`,why:"Silnější úchop a zdravá ramena = víc opakování ve shybech se zátěží.",label:`3 × ${s} s visu hotovo`}; }
+     return {type:"check",title:`Vis na hrazdě 3 × ${s} s`,vid:"dead hang pull up bar",why:"Silnější úchop a zdravá ramena = víc opakování ve shybech se zátěží.",label:`3 × ${s} s visu hotovo`}; }
    case 2: { const r=Math.min(15+2*k,25);
-     return {type:"check",title:`Výpony na jedné noze 3 × ${r}`,why:"Lýtka a Achilovka nesou každý kilometr navíc. Při náběhu na 60 km se přetěžují nejčastěji. Dolů pomalu, 3 sekundy.",label:`3 × ${r} na každou nohu hotovo`}; }
+     return {type:"check",title:`Výpony na jedné noze 3 × ${r}`,vid:"single leg calf raise eccentric",why:"Lýtka a Achilovka nesou každý kilometr navíc. Při náběhu na 60 km se přetěžují nejčastěji. Dolů pomalu, 3 sekundy.",label:`3 × ${r} na každou nohu hotovo`}; }
    case 3: { const s=Math.min(60+10*k,90);
-     return {type:"check",title:`Plank 3 × ${s} s`,why:"Pevný trup drží techniku na konci úseků i ve třetím prahovém bloku.",label:`3 × ${s} s planku hotovo`}; }
+     return {type:"check",title:`Plank 3 × ${s} s`,vid:"plank proper form",why:"Pevný trup drží techniku na konci úseků i ve třetím prahovém bloku.",label:`3 × ${s} s planku hotovo`}; }
    case 4: { const t=Math.min(40+5*k,60);
-     return {type:"count",title:`${t} shybů přes den`,target:t,steps:[1,3,5],why:"Shyby se zlepšují častým tréninkem bez únavy. Série po 4–5, asi polovina maxima, nikdy do selhání."}; }
+     return {type:"count",title:`${t} shybů přes den`,target:t,steps:[1,3,5],vid:"pull up proper form",why:"Shyby se zlepšují častým tréninkem bez únavy. Série po 4–5, asi polovina maxima, nikdy do selhání."}; }
    case 5: { const t=Math.min(120+10*k,150);
-     return {type:"count",title:`${t} kliků přes den`,target:t,steps:[10,20,25],why:"Třetí podnět pro prsa a triceps po úterním benchi. Série po 20–25, vždy 2–3 v rezervě."}; }
-   case 6: return {type:"check",title:"Strečink 10 minut",why:"Lýtka, hamstringy a flexory kyčle. Při 60 km týdně se zkracují. Klidně večer u televize.",label:"10 minut strečinku hotovo"};
+     return {type:"count",title:`${t} kliků přes den`,target:t,steps:[10,20,25],vid:"push up proper form",why:"Třetí podnět pro prsa a triceps po úterním benchi. Série po 20–25, vždy 2–3 v rezervě."}; }
+   case 6: return {type:"check",title:"Strečink 10 minut",vid:"10 minute stretching routine for runners",why:"Lýtka, hamstringy a flexory kyčle. Při 60 km týdně se zkracují. Klidně večer u televize.",label:"10 minut strečinku hotovo"};
    case 0: return {type:"check",title:"Zapiš váhy: bench, shyby, kettlebelly",why:"Kilometry se sčítají samy, váhy ne. Když dva týdny stojí, je čas něco změnit.",label:"Zapsáno do poznámek"};
   }
 }
@@ -441,7 +481,7 @@ function render(){
     const div=document.createElement("div"); div.className="block";
     const h=document.createElement("h3"); h.textContent=B.h; div.appendChild(h);
     B.ex.forEach(([n,sub,val])=>{ const r=document.createElement("div"); r.className="ex";
-      r.innerHTML="<div></div><span></span><em></em>"; r.children[0].textContent=n; r.children[1].textContent=sub; r.children[2].textContent=val;
+      r.innerHTML="<div></div><span></span><em></em>"; r.children[0].textContent=n; if(VID[n]) r.children[0].append(" ",vidLink(VID[n])); r.children[1].textContent=sub; r.children[2].textContent=val;
       if(!sub) r.children[1].remove(); div.appendChild(r); });
     bl.appendChild(div);
   });
@@ -451,6 +491,7 @@ function render(){
   const m=mini(dow,w);
   $("mTitle").textContent=m.title; $("mWhy").textContent=m.why;
   const mb=$("mBody"); mb.innerHTML="";
+  if(m.vid){ const pv=document.createElement("p"); pv.className="minivid"; pv.appendChild(vidLink(m.vid)); pv.firstChild.style.marginLeft="0"; mb.appendChild(pv); }
   if(m.type==="count"){
     const c=s.miniCount||0, wrap=document.createElement("div"); wrap.className="counter";
     wrap.innerHTML=`<div class="count"><b>${c}</b><span>/ ${m.target}</span></div><div class="bar"><div style="width:${Math.min(100,c/m.target*100)}%"></div></div>`;
