@@ -186,10 +186,11 @@ details[open] summary::before{content:"▾ ";}
 
   <section class="card tahak">
     <details>
-      <summary>Tahák: tempa, náběh, RIR, kettlebelly</summary>
+      <summary>Tahák: tempa, kilometry, RIR, kettlebelly</summary>
       <h3>Tempa (min/km)</h3>
       <table>
         <tr><td>Z2 · mluvíš v celých větách</td><td>5:00–5:20</td></tr>
+        <tr><td>Z1 · úplně v klidu</td><td>5:20–5:40</td></tr>
         <tr><td>Práh · mluvíš po slovech</td><td>4:00–4:08</td></tr>
         <tr><td>VO2max · úseky 1 km · nemluvíš</td><td>3:40–3:45</td></tr>
         <tr><td>Rovinky 20 s · svižně, uvolněně</td><td>—</td></tr>
@@ -199,8 +200,9 @@ details[open] summary::before{content:"▾ ";}
       <table>
         <tr><td>Každý týden</td><td>60 km</td></tr>
         <tr><td>Úseky VO2max · týdny 1–3 / 4–6 / dál</td><td>4 · 5 · 6 × 1 km</td></tr>
-        <tr><td>Práh · týdny 1–3 / 4–6 / dál</td><td>3 × 8 · 10 · 12 min</td></tr>
-        <tr><td>Každý 4. týden · lehčí kvalita</td><td>o úsek míň, 3 × 8 min</td></tr>
+        <tr><td>Nedělní práh · týdny 1–3 / 4–6 / dál</td><td>4 · 5 · 6 km</td></tr>
+        <tr><td>Pondělí · neděle</td><td>max 10 · 12 km</td></tr>
+        <tr><td>Každý 4. týden · lehčí kvalita</td><td>o úsek míň, práh 4 km</td></tr>
       </table>
       <p class="why">Skok z 30 na 60 km nesou hlavně Achilovky, holeně a chodidla. Když tě něco z toho bolí víc než 2 dny, uber Z2 běhy na polovinu, dokud bolest nezmizí.</p>
       <h3>RIR (kolik nechat v rezervě)</h3>
@@ -233,16 +235,14 @@ const DAYS = ["Ne","Po","Út","St","Čt","Pá","So"];
 const target = w => 60;
 const isLight = w => w%4===0;
 function vo2Reps(w){ let r = w<=3?4 : w<=6?5 : 6; if(isLight(w)) r=Math.max(4,r-1); return r; }
-function thr(w){ if(w<=3||isLight(w)) return [3,8]; if(w<=6) return [3,10]; return [3,12]; }
+function thrKm(w){ if(w<=3||isLight(w)) return 4; if(w<=6) return 5; return 6; }   // souvislý práh na začátku nedělního běhu
 function kmPlan(w){
-  const T=target(w), reps=vo2Reps(w), [n,m]=thr(w);
+  const T=target(w), reps=vo2Reps(w);
   const [wu,cd] = (w<=3||isLight(w)) ? [2.0,1.0] : [2.4,1.6]; // rozklus / výklus v km
   const st=Math.round(wu+reps+(reps-1)*0.55+cd);        // úseky 1 km + klusy 3 min
-  const ne=Math.round(wu+n*m/4.07+(n-1)*0.4+cd);        // prahové bloky + klusy 2 min
-  const rest=T-st-ne, W={2:7,4:9,5:9}, SW=38;            // Z2 dny: Po 13 : Út 7 : Čt 9 : Pá/So 9
-  const k={3:st,0:ne}; let tot=0;
-  [2,4,5].forEach(d=>{ k[d]=Math.round(rest*W[d]/SW); tot+=k[d]; });
-  k[1]=rest-tot; k[6]=k[5];
+  const k={1:10,3:st,0:12};                              // Po max 10, Ne 12
+  const rest=T-k[1]-k[3]-k[0];
+  k[2]=Math.round(rest*0.3); k[4]=Math.round(rest*0.35); k[5]=rest-k[2]-k[4]; k[6]=k[5];
   return k;
 }
 
@@ -251,12 +251,12 @@ const FUTSAL=["Futsal dnes?","Z2 zkrať na 5 km nebo ho vynech. Silový nech."];
 const ORDER=["Pořadí","Běh ráno, silový odpoledne. Nebo silový hned po běhu."];
 
 function plan(dow,w){
-  const k=kmPlan(w), reps=vo2Reps(w), [n,m]=thr(w), easyW=(w<=3||isLight(w));
+  const k=kmPlan(w), reps=vo2Reps(w), tk=thrKm(w), easyW=(w<=3||isLight(w));
   const WU=easyW?"10 min":"12 min", CD=easyW?"5 min":"8 min";
   switch(dow){
-   case 1: return {title:"Delší Z2 + tah",km:k[1],pill:`${k[1]} km Z2 · těžký silový`,hi:false,label:"Běh + tah hotové",
+   case 1: return {title:"Z2 + tah",km:k[1],pill:`${k[1]} km Z2 · těžký silový`,hi:false,label:"Běh + tah hotové",
     blocks:[
-     {h:`Delší Z2 · ${k[1]} km`,ex:[["Z2",Z2,`${k[1]} km`],["Rovinky na konci","6 × 20 s svižně, volně dojít","6×"]]},
+     {h:`Z2 · ${k[1]} km`,ex:[["Z2",Z2,`${k[1]} km`],["Rovinky na konci","6 × 20 s svižně, volně dojít","6×"]]},
      {h:"Tah · záda, biceps · těžce · 40 min",ex:[["Shyby se zátěží","4 × 5–6 · RIR 1–2","+5 kg"],["Veslování v předklonu s osou","4 × 8 · RIR 2","45 kg"],["Veslování s kettlebellem jednoruč","3 × 10 / ruku · RIR 1–2","KB 20"],["Rozpažky v předklonu","3 × 15 · RIR 1","2×7,5 kg"],["Bicepsový zdvih s osou","3 × 10 · RIR 1","30 kg"],["Nošení kettlebellu jednoruč","3 × 40 m / ruku · trup rovně","KB 20"]]}],
     short:`Z2 ${Math.min(k[1],6)} km. Silový: shyby, veslování s osou, nošení kettlebellu.`,
     notes:[ORDER,FUTSAL]};
@@ -284,12 +284,12 @@ function plan(dow,w){
      {h:"Celé tělo · kettlebelly · těžce · 30 min",ex:[["Nadhoz a tlak (clean & press)","4 × 6 / ruku · RIR 2","KB 16"],["Veslování v kliku (renegade row)","3 × 8 / ruku","KB 14"],["Swing obouruč","3 × 15 · výbušně","KB 20"],["Windmill","3 × 5 / stranu · pomalu","KB 12"],["Kolena k břichu ve visu","3 × 12","vlastní"]]}],
     short:`Z2 ${Math.min(k[5],5)} km. Silový: nadhoz a tlak, swing.`,
     notes:[["Volno","Pátek, nebo sobota je volno. Klikni nahoře na Dnes volno."],["Před nedělí","Z nohou jen swing, žádné dřepy. V neděli je práh."],FUTSAL]};
-   case 0: return {title:"Práh + lehký silový",km:k[0],pill:`${k[0]} km · vysoká`,hi:true,label:"Práh + lehký silový hotové",
+   case 0: return {title:"Práh + Z2 + lehký silový",km:k[0],pill:`${k[0]} km · práh ${tk} km`,hi:true,label:"Práh + lehký silový hotové",
     blocks:[
-     {h:`Práh · ${k[0]} km`,ex:[["Rozklus","volně",WU],[`${n} × ${m} min`,"4:00–4:08/km · mezi bloky 2 min klus",`${n}×${m}′`],["Výklus","volně",CD]]},
+     {h:`Práh, pak Z1/Z2 · ${k[0]} km`,ex:[["Rozklus","volně","2 km"],["Práh souvisle","4:00–4:08/km · mluvíš po slovech",`${tk} km`],["Z1/Z2","5:10–5:40/km · úplně v klidu",`${k[0]-2-tk} km`]]},
      {h:"Lehký silový · 15 min · RIR 3–4",ex:[["Shyby","3 × 5 · lehce","vlastní"],["Boční plank","3 × 30 s / stranu","—"],["Kolena k břichu ve visu","2 × 12","vlastní"],["Mobilita kyčlí a lýtek","volně","5 min"]]}],
-    short:`Jen ${n-1} prahové bloky. Silový vynech.`,
-    notes:[["Kontrola","Práh = mluvíš po slovech. Když tempo padá přes 4:10, zkrať poslední blok."],["Progrese","Bloky se prodlužují samy: 8 → 10 → 12 min."]]};
+    short:`2 km rozklus, 3 km práh, 3 km Z2. Silový vynech.`,
+    notes:[["Kontrola","Když tempo na prahu padá přes 4:10, práh ukonči a doběhni v Z2."],["Progrese","Prahová část se prodlužuje sama: 4 → 5 → 6 km. Celkem vždy 12 km."]]};
   }
 }
 const REST={title:"Volno",km:0,pill:"regenerace",hi:false,label:"Volno dodrženo",
